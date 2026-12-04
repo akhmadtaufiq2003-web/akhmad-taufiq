@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const entries = await getCollection('writing', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${entry.data.title} | Akhmad Taufiq`} description={entry.data.description}>
+  <article class="page container"><div class="intro"><div class="eyebrow">Academic Writing</div><h1>{entry.data.title}</h1><p class="meta">{entry.data.date.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}</p></div><div class="prose"><Content /></div></article>
+</BaseLayout>

@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const publications = [
+  {
+    title: 'Pathogen Characteristic of Biofilm-Related CAUTI in the Intensive Care Unit',
+    authors: 'Sayyidah Auliany Aminy, Abu Tholib Aman, Ema Damayanti, Ayu Rahayu, Akhmad Taufiq, Estelle Cateau, Christine Imbert, Titik Nuryastuti',
+    journal: 'International Journal of Microbiology',
+    details: '2026 · Article 8369920',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13373700/',
+    language: 'en',
+  },
+  {
+    title: 'Structure, Function, and Benefits of Chloroplast DNA: Review Article',
+    authors: 'Akhmad Taufiq, Faustine Rahma Amelia, Zaskya Anjung Fortuna, Aulia Nyndita Wardani, Indraswari Ayu Camelia',
+    journal: 'Indonesian Journal of Bioscience',
+    details: '2025 · 3(1), 12–20',
+    url: 'https://journal.uny.ac.id/publications/ijobi/article/download/1061/632',
+    language: 'en',
+  },
+  {
+    title: 'Potensi Isolat Kapang dari TPST Piyungan sebagai Biodegradator Limbah Plastik Low Density Polyethylene (LDPE)',
+    authors: 'Akhmad Taufiq, Alyaa Khairunisa Putri, Septiana Putri Harlinawati, Sidiq Bayu Setyawan, Anna Rakhmawati',
+    journal: 'Jurnal Biologi Indonesia',
+    details: '2024 · 20(2), 141–149',
+    url: 'https://doi.org/10.47349/jbi/20022024/141',
+    language: 'id',
+  },
+];
+---
+<BaseLayout
+  title="Research | Akhmad Taufiq"
+  description="Research interests, selected projects, and publications by Akhmad Taufiq in microbiology, molecular biology, and bioinformatics."
+>
+  <div class="page container">
+    <header class="intro">
+      <h1>Research</h1>
+      <p class="lead">My academic interests center on microbial biofilms, antimicrobial responses, and the use of molecular and computational methods to study biomedical questions.</p>
+    </header>
+
+    <section class="research-section" aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Research interests</h2>
+      <div class="research-grid">
+        <article class="research-item">
+          <h3>Microbiology</h3>
+          <p>How microbial biofilms form, persist, and respond to antimicrobial exposure.</p>
+        </article>
+        <article class="research-item">
+          <h3>Molecular biology</h3>
+          <p>How molecular measurements can help explain patterns seen in laboratory experiments.</p>
+        </article>
+        <article class="research-item">
+          <h3>Bioinformatics</h3>
+          <p>Using reproducible computational workflows to analyze and interpret biological data alongside laboratory findings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="research-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected projects</h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div>
+            <div class="card-kicker">Digital health concept prototype</div>
+            <h3>MATERNOVA</h3>
+            <p>My team at Universitas Gadjah Mada developed a maternal health concept that brings together health monitoring, nutrition education, and support during pregnancy and after childbirth.</p>
+            <p class="project-detail">Team silver medal at the 7th International Youth Summit, Bangkok, Thailand, November 2026.</p>
+          </div>
+          <a class="arrow-link" href="https://fkkmk.ugm.ac.id/tim-maternova-fk-kmk-ugm-raih-medali-perak-di-7th-international-youth-summit-2026/">Read the UGM project report <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="card-kicker">Undergraduate research · Team lead</div>
+            <h3>Fungal biodegradation of plastic mulch</h3>
+            <p>I led a Student Creativity Program (PKM) team at Universitas Negeri Yogyakarta investigating whether microscopic fungi could help break down discarded agricultural plastic mulch.</p>
+          </div>
+          <a class="arrow-link" href="https://www.uny.ac.id/id/berita/tim-pkm-uny-ungkap-potensi-isolat-jamur-mikroskopis-untuk-mendegradasi-limbah-plastik-mulsa">Read the UNY project report <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" class="research-section" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Selected publications</h2>
+      <ul class="publication-list">
+        {publications.map(({ title, authors, journal, details, url, language }) => (
+          <li>
+            <h3><a href={url} lang={language}>{title}</a></h3>
+            <p>{authors}</p>
+            <p><cite>{journal}</cite> · {details}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="button-row research-links">
+      <a class="btn" href={base + 'notes/'}>Read research notes <span aria-hidden="true">→</span></a>
+      <a class="btn" href={base + 'contact/'}>Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .research-section + .research-section {
+    margin-top: 56px;
+  }
+
+  .research-section h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -.035em;
+    margin: 0 0 20px;
+  }
+
+  .research-item h3 {
+    margin-top: 0;
+  }
+
+  .project-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .project-card .project-detail {
+    font-size: 14px;
+    font-weight: 650;
+    margin-top: 12px;
+  }
+
+  .project-card .arrow-link {
+    white-space: normal;
+    flex: 0 0 auto;
+  }
+
+  .publication-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .publication-list li {
+    padding-block: 17px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .publication-list h3 {
+    font-size: 18px;
+    margin: 0 0 6px;
+  }
+
+  .publication-list a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: .16em;
+  }
+
+  .publication-list p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .research-links {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 920px) {
+    .project-list .project-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

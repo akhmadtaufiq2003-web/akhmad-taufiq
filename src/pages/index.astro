@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const interests = [
+  { title: 'Microbiology', text: 'Microbial biofilms, antimicrobial resistance, and laboratory approaches to understanding microbial behavior.' },
+  { title: 'Molecular Biology', text: 'Molecular mechanisms and experimental techniques used to investigate biomedical questions.' },
+  { title: 'Bioinformatics', text: 'Developing computational and data-analysis skills to support experimental research.' },
+];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Academic Portfolio</div>
+        <h1 class="hero-title">Akhmad Taufiq<span class="dot">.</span></h1>
+        <p class="hero-position">Graduate Student in Biomedical Sciences</p>
+        <p class="hero-affiliation">Universitas Gadjah Mada</p>
+        <p class="lead">My academic interests include microbiology, molecular biology, and bioinformatics. This website documents my research interests, selected projects, and academic development.</p>
+        <div class="button-row">
+          <a class="btn primary" href={`${base}about/`}>About me <span aria-hidden="true">↗</span></a>
+          <a class="btn" href={`${base}research/`}>Research interests <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <div class="hero-photo-frame"><img src={`${base}images/akhmad-taufiq-profile.webp`} width="900" height="985" alt="Professional portrait of Akhmad Taufiq" decoding="async" fetchpriority="high" /></div>
+        <figcaption class="photo-caption">Akhmad Taufiq · Academic Profile</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="research-heading">
+    <div class="container">
+      <div class="section-top"><div><div class="section-index">01 / Research</div><h2 id="research-heading">Research interests</h2></div><a class="arrow-link" href={base + 'research/#publications'}>View publications <span aria-hidden="true">↗</span></a></div>
+      <div class="research-grid">
+        {interests.map((item, i) => <article class="research-item"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-top"><div><div class="section-index">02 / Projects</div><h2 id="projects-heading">Selected project</h2></div></div>
+      <article class="project-card"><div><div class="card-kicker">Concept prototype</div><h3>MaterNova</h3><p>An exploratory digital health interface developed as a conceptual project. It is not a clinically validated product or a healthcare service.</p></div><a class="arrow-link" href={`${base}research/#projects`}>View project <span>↗</span></a></article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <div class="container">
+      <div class="section-top"><div><div class="section-index">03 / Academic Development</div><h2 id="notes-heading">Research notes</h2></div><a class="arrow-link" href={`${base}notes/`}>Explore notes <span>↗</span></a></div>
+      <article class="note-card"><div><h3>Learning and scientific practice</h3><p>A dedicated space for methodological notes, reading summaries, and reflections on research skills as they are prepared for publication.</p></div><a class="arrow-link" href={`${base}notes/`}>Research notes <span>↗</span></a></article>
+    </div>
+  </section>
+
+  <section class="cta"><div class="container cta-content"><div><div class="section-index">Contact</div><h2>Academic conversations and collaboration</h2><p>For academic questions and an exchange of ideas, please visit the contact page.</p></div><a class="btn primary" href={`${base}contact/`}>Get in touch <span>↗</span></a></div></section>
+</BaseLayout>

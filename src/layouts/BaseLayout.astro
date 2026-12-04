@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+const {
+  title = 'Akhmad Taufiq | Academic Portfolio',
+  description = 'Academic profile of Akhmad Taufiq, graduate student in Biomedical Sciences at Universitas Gadjah Mada.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { label: 'About', path: 'about/' },
+  { label: 'Research', path: 'research/' },
+  { label: 'Writing', path: 'writing/' },
+  { label: 'Research Notes', path: 'notes/' },
+  { label: 'Contact', path: 'contact/' },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href={base} aria-label="Akhmad Taufiq: home">Akhmad Taufiq<span class="brand-dot">.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {nav.map(item => <a aria-current={path.startsWith(`${base}${item.path}`) ? 'page' : undefined} href={`${base}${item.path}`}>{item.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="footer-name" href={base}>Akhmad Taufiq</a>
+          <p>Biomedical Sciences · Microbiology · Molecular Biology</p>
+        </div>
+        <div class="footer-links">
+          <a href={`${base}contact/`}>Contact</a>
+          <span>© {new Date().getFullYear()} Akhmad Taufiq</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

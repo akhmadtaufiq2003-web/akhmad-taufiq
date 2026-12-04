@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout
+  title="About | Akhmad Taufiq"
+  description="Education and academic experience of Akhmad Taufiq, a Biomedical Sciences master's student at Universitas Gadjah Mada."
+>
+  <div class="page container">
+    <header class="intro">
+      <h1>About me</h1>
+      <p class="lead">I'm Akhmad Taufiq, a master's student in Biomedical Sciences at Universitas Gadjah Mada in Yogyakarta, Indonesia.</p>
+    </header>
+
+    <div class="about-grid">
+      <section class="prose experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Academic experience</h2>
+        <p>I studied Biology at Universitas Negeri Yogyakarta, where I led a student research team investigating fungal breakdown of agricultural plastic mulch. During an exchange at Yala Rajabhat University in Thailand, I took courses in medical microbiology, biobusiness, and scientific innovation.</p>
+        <p>In 2025, I worked as a research assistant at the Indonesian Biofilm Research Collaboration Center, contributing to laboratory and bioinformatics work on microbial biofilms. I also helped facilitate the center's hands-on biofilm workshop that November.</p>
+        <p>During a 2023 research placement at Indonesia's National Research and Innovation Agency (BRIN), I contributed to an orchid DNA barcoding study. My graduate interests bring together microbial biofilms, antimicrobial responses, and molecular and computational approaches to biomedical research.</p>
+        <p class="button-row">
+          <a class="btn primary" href={base + 'research/'}>Explore my research <span aria-hidden="true">→</span></a>
+          <a class="btn" href={base + 'contact/'}>Get in touch <span aria-hidden="true">↗</span></a>
+        </p>
+      </section>
+
+      <section class="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul>
+          <li>
+            <h3>Master's studies in Biomedical Sciences</h3>
+            <p>Universitas Gadjah Mada</p>
+            <p class="education-date">2026–present</p>
+            <p class="scholarship">Indonesia Endowment Fund for Education (LPDP) scholarship</p>
+          </li>
+          <li>
+            <h3>Bachelor's degree in Biology</h3>
+            <p>Universitas Negeri Yogyakarta</p>
+            <p class="education-date">2021–2025</p>
+          </li>
+          <li>
+            <h3>Student exchange</h3>
+            <p>Yala Rajabhat University, Thailand</p>
+            <p class="education-date">November 2023–January 2024</p>
+            <a class="arrow-link" href="https://biologi.fmipa.uny.ac.id/id/berita/program-pertukaran-pelajar-antara-fmipa-universitas-negeri-yogyakarta-dan-yala-rajabhat">Read the UNY exchange report <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: start;
+    gap: clamp(28px, 6vw, 78px);
+  }
+
+  .experience h2 {
+    margin-top: 0;
+  }
+
+  .experience .button-row {
+    margin-top: 28px;
+    margin-bottom: 0;
+  }
+
+  .education {
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--light);
+  }
+
+  .education h2 {
+    font-size: 24px;
+    margin: 0 0 18px;
+  }
+
+  .education ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .education li + li {
+    border-top: 1px solid var(--line);
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+
+  .education h3 {
+    font-size: 16px;
+    margin: 0 0 4px;
+  }
+
+  .education p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .education .education-date {
+    font-size: 13px;
+  }
+
+  .education .scholarship {
+    margin-top: 5px;
+  }
+
+  .education .arrow-link {
+    display: inline-block;
+    white-space: normal;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
